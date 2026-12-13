@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultimate Team DZ — كوّن فريقك الأسطوري</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-ball">⚽</span><h1>Ultimate Team <span>DZ</span></h1></div>
+  <div class="rating-box">
+    <span class="rating-num" id="teamRating">0</span>
+    <span class="rating-label">تقييم الفريق</span>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="controls">
+    <div class="control-group">
+      <label>الخطة التكتيكية</label>
+      <select id="formationSelect">
+        <option value="4-3-3">4-3-3</option>
+        <option value="4-2-3-1">4-2-3-1</option>
+        <option value="4-4-2">4-4-2</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>بحث عن لاعب</label>
+      <input type="text" id="quickSearch" placeholder="اكتب اسم اللاعب...">
+    </div>
+    <div class="actions">
+      <button id="saveBtn" class="btn primary">💾 حفظ التشكيلة</button>
+      <button id="shareBtn" class="btn">🔗 نسخ رابط المشاركة</button>
+      <button id="clearBtn" class="btn danger">🗑️ مسح الكل</button>
+    </div>
+    <p class="hint" id="shareMsg"></p>
+    <div class="legend">
+      <span><i class="dot gk"></i> حارس</span>
+      <span><i class="dot def"></i> دفاع</span>
+      <span><i class="dot mid"></i> وسط</span>
+      <span><i class="dot fwd"></i> هجوم</span>
+    </div>
+  </aside>
+
+  <section class="pitch-wrap">
+    <div class="pitch" id="pitch">
+      <div class="pitch-lines"></div>
+      <!-- slots injected by JS -->
+    </div>
+  </section>
+</main>
+
+<!-- Player picker modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">اختر لاعباً</h2>
+      <button class="close-btn" id="closeModal">✕</button>
+    </div>
+    <input type="text" id="modalSearch" placeholder="ابحث بالاسم أو النادي...">
+    <div class="player-list" id="playerList"></div>
+  </div>
+</div>
+
+<footer class="footer">صُنع بشغف لجمهور كرة القدم الجزائري 🇩🇿 — Ultimate Team DZ</footer>
+
+<script src="players.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
